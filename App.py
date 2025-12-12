@@ -23,20 +23,44 @@
 
 ##################################
 
+# import random
+# number_to_guess = random.randint(1, 100)
+# while True:
+#     user_input = input("Guess the number between 1 and 100: ").strip().lower()
+#     if user_input == 'exit':
+#         print(f"The number was {number_to_guess}. Goodbye!")
+#         break
+#     elif not user_input.isdigit():
+#         print("Please enter a valid number or type 'exit' to quit.")
+#         continue
+#     elif int(user_input) < number_to_guess:
+#         print("Too low! Try again.")
+#     elif int(user_input) > number_to_guess:
+#         print("Too high! Try again.")
+#     else:
+#         print("Congratulations! You guessed the number.")
+#         break
+
+##################################
+
+
 import random
-number_to_guess = random.randint(1, 100)
+choices_names = {'r': 'Rock', 'p': 'Paper', 's': 'Scissors'}
+choices = ['r', 'p', 's']
+win_conditions = ['rs', 'sp', 'pr']
 while True:
-    user_input = input("Guess the number between 1 and 100: ").strip().lower()
-    if user_input == 'exit':
-        print(f"The number was {number_to_guess}. Goodbye!")
+    computer_choose = random.choice(choices)
+    user_coice = input("Rock, Paper, Scissors? (r/p/s): ").strip().lower()
+    if user_coice == 'exit':
+        print("Thanks for playing! Goodbye!")
         break
-    elif not user_input.isdigit():
-        print("Please enter a valid number or type 'exit' to quit.")
-        continue
-    elif int(user_input) < number_to_guess:
-        print("Too low! Try again.")
-    elif int(user_input) > number_to_guess:
-        print("Too high! Try again.")
-    else:
-        print("Congratulations! You guessed the number.")
-        break
+    if user_coice not in ['r', 'p', 's']:
+        print("Invalid input, please enter 'r', 'p', or 's'.")
+    elif user_coice == computer_choose:
+        print(f"Both chose {choices_names[user_coice]}. It's a tie!")
+    elif user_coice + computer_choose in win_conditions:
+        print(
+            f"You chose {choices_names[user_coice]} and computer chose {choices_names[computer_choose]}. You win!")
+    elif computer_choose + user_coice in win_conditions:
+        print(
+            f"You chose {choices_names[user_coice]} and computer chose {choices_names[computer_choose]}. Computer wins!")
